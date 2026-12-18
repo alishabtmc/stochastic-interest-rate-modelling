@@ -125,3 +125,28 @@ The notebook includes logic to retrieve the training and test datasets from the 
 ---
 
 **Project Focus:** Quantitative Finance | Stochastic Processes | Interest Rate Modelling | Financial Econometrics | Machine Learning
+## Results and Model Evaluation
+
+The project evaluates multiple approaches to reconstructing the yield curve from the observed 3-month yield.
+
+Models explored include:
+- Flat-curve benchmark
+- Linear regression
+- Single-factor CIR model
+- Hybrid CIR calibration
+- Two-factor CIR model
+- CIR++ extension
+
+Model selection uses walk-forward validation within the training period. The test period is reserved for final out-of-sample evaluation.
+
+## Limitations
+
+- The CIR model assumes a particular stochastic structure for interest rates.
+- Parameter stability over time is not guaranteed.
+- A single 3-month yield provides limited information about the entire yield curve.
+- The available test dataset has a narrower maturity range than the training dataset.
+- More complex models may improve validation performance without necessarily improving out-of-sample generalisation.
+
+## Technologies
+
+Python · NumPy · Pandas · SciPy · Scikit-learn · Matplotlib · Jupyter Notebook
