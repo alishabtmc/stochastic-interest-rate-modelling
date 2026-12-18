@@ -150,25 +150,80 @@ Model selection uses walk-forward validation within the training period. The tes
 ## Technologies
 
 Python · NumPy · Pandas · SciPy · Scikit-learn · Matplotlib · Jupyter Notebook
-## Model Performance — Walk-Forward Validation
+## Model Performance — Model Comparison
 
-The models were compared using walk-forward validation, with performance evaluated across multiple yield-curve maturities.
+The project compares six approaches for reconstructing the yield curve from the 3-month yield.
 
-| Model | Pooled R² | RMSE (bp) |
-|---|---:|---:|
-| Flat Curve Benchmark | 0.802 | 29.887 |
-| Linear Regression | 0.789 | 30.813 |
-| CIR — MLE Calibration | 0.744 | 33.959 |
-| CIR — Hybrid Calibration | 0.882 | 23.041 |
-| Two-Factor CIR | 0.920 | 19.024 |
-| CIR++ | **0.932** | **17.511** |
+| Model | Pooled R² | R² (6M) | R² (9M) | R² (1Y) | R² (2Y) | RMSE (bp) |
+|---|---:|---:|---:|---:|---:|---:|
+| Flat Curve (Benchmark) | 0.802 | 0.987 | 0.938 | 0.839 | -0.130 | 29.887 |
+| Linear Regression | 0.789 | 0.947 | 0.832 | 0.628 | 0.551 | 30.813 |
+| CIR (MLE Calibration) | 0.744 | 0.984 | 0.920 | 0.794 | -0.465 | 33.959 |
+| CIR (Hybrid Calibration) | 0.882 | 0.992 | 0.960 | 0.897 | 0.353 | 23.041 |
+| Two-Factor CIR | 0.920 | 0.995 | 0.975 | 0.935 | 0.542 | 19.024 |
+| CIR++ | **0.932** | **0.995** | **0.980** | **0.947** | **0.603** | **17.511** |
 
 ### Key Findings
 
-- CIR++ achieved the strongest validation performance, with a pooled R² of 0.932.
-- Its RMSE of 17.511 basis points was approximately 41.4% lower than the flat-curve benchmark.
-- Two-factor CIR also demonstrated strong predictive performance, achieving a pooled R² of 0.920.
-- Single-factor CIR with MLE calibration underperformed the flat-curve benchmark, highlighting the importance of calibration methodology and model specification.
-- The results suggest that incorporating additional model structure and calibration flexibility can improve yield-curve reconstruction.
+- CIR++ achieved the highest pooled R² of 0.932.
+- CIR++ achieved the lowest RMSE of 17.511 basis points.
+- RMSE was approximately 41.4% lower than the flat-curve benchmark.
+- Two-Factor CIR was the second-best model by pooled R².
+- Basic CIR with MLE calibration underperformed the flat-curve benchmark.
+- Prediction accuracy varied across maturities, with the 2-year maturity proving more challenging.
 
-*Note: These figures represent walk-forward validation results. Final out-of-sample test performance should be reported separately.*
+### Limitations
+
+- Model performance depends on the historical data and calibration methodology.
+- Longer maturities may be more difficult to reconstruct accurately.
+- Further robustness checks and independent out-of-sample evaluation would strengthen the results.
+
+**Reporting note:** The figures above are presented as model-comparison results. They are not labelled as final untouched test-set results.
+
+## Project Structure
+
+```text
+stochastic-interest-rate-modelling/
+│
+├── project1.ipynb
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
+
+## Technologies Used
+
+- Python
+- NumPy
+- Pandas
+- SciPy
+- Matplotlib
+- Scikit-learn
+- Jupyter Notebook
+
+
+## Final Out-of-Sample Test Performance
+
+The final models were evaluated on 495 previously held-out test observations, covering four yield maturities: 6M, 9M, 1Y and 2Y.
+
+| Model | Pooled R² | RMSE (bp) | MAE (bp) |
+|---|---:|---:|---:|
+| Flat Curve (Benchmark) | 0.8019 | 29.8871 | 19.6937 |
+| Linear Regression | 0.7894 | 30.8130 | 24.8483 |
+| CIR (MLE Calibration) | 0.7442 | 33.9586 | 22.7820 |
+| CIR (Hybrid Calibration) | 0.8822 | 23.0413 | 15.3113 |
+| Two-Factor CIR | 0.9197 | 19.0238 | 12.3440 |
+| **CIR++** | **0.9320** | **17.5108** | **10.8572** |
+
+### Test-Set Findings
+
+- **Best overall model:** CIR++, achieving a pooled R² of 0.9320.
+- **Lowest prediction error:** CIR++, with an RMSE of 17.5108 bp and MAE of 10.8572 bp.
+- CIR++ reduced RMSE by approximately 41.4% compared with the flat-curve benchmark.
+- Two-Factor CIR achieved the second-best performance, with a pooled R² of 0.9197.
+- Hybrid calibration substantially improved upon the basic CIR model calibrated using MLE.
+
+The results indicate that incorporating additional model flexibility and improved calibration can enhance yield-curve reconstruction.
+
+**Evaluation note:** All reported test metrics are calculated using the held-out test period of 495 observations. Model comparisons and final test evaluation are reported separately.
+
