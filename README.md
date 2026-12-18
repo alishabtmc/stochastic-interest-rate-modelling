@@ -150,3 +150,25 @@ Model selection uses walk-forward validation within the training period. The tes
 ## Technologies
 
 Python · NumPy · Pandas · SciPy · Scikit-learn · Matplotlib · Jupyter Notebook
+## Model Performance — Walk-Forward Validation
+
+The models were compared using walk-forward validation, with performance evaluated across multiple yield-curve maturities.
+
+| Model | Pooled R² | RMSE (bp) |
+|---|---:|---:|
+| Flat Curve Benchmark | 0.802 | 29.887 |
+| Linear Regression | 0.789 | 30.813 |
+| CIR — MLE Calibration | 0.744 | 33.959 |
+| CIR — Hybrid Calibration | 0.882 | 23.041 |
+| Two-Factor CIR | 0.920 | 19.024 |
+| CIR++ | **0.932** | **17.511** |
+
+### Key Findings
+
+- CIR++ achieved the strongest validation performance, with a pooled R² of 0.932.
+- Its RMSE of 17.511 basis points was approximately 41.4% lower than the flat-curve benchmark.
+- Two-factor CIR also demonstrated strong predictive performance, achieving a pooled R² of 0.920.
+- Single-factor CIR with MLE calibration underperformed the flat-curve benchmark, highlighting the importance of calibration methodology and model specification.
+- The results suggest that incorporating additional model structure and calibration flexibility can improve yield-curve reconstruction.
+
+*Note: These figures represent walk-forward validation results. Final out-of-sample test performance should be reported separately.*
